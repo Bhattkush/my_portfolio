@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kush Bhatt · Software Engineer</title>
+<meta name="description" content="Kush Bhatt, Computer Engineering (AI) student at Ganpat University. Full-stack, backend and machine learning projects.">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a14;--tx:#f2f5fb;--mu:#97a3ba;--ac:#4f8dff;--ln:#ffffff17;--cd:#0c1322d9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+#bar{will-change:transform}
+body{background:var(--bg);color:var(--tx);font:16px/1.65 Geist,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;inset:0 0 auto;display:flex;gap:22px;align-items:center;padding:14px 5vw;background:#060a14b3;z-index:5;font-size:14px}
+nav b{margin-right:auto}
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ac);transform-origin:left;z-index:6}
+section{max-width:1120px;margin:auto;padding:110px 24px}
+.scene{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+h1{font-size:clamp(40px,7vw,86px);line-height:1.04;letter-spacing:-.035em;font-weight:500;max-width:13em}
+h2{font-size:clamp(32px,5vw,58px);line-height:1.1;letter-spacing:-.03em;font-weight:500;margin-bottom:22px}
+h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.k{font:12px "Geist Mono",monospace;letter-spacing:.2em;color:var(--ac);text-transform:uppercase;margin-bottom:14px}
+p,li{color:var(--mu)}
+.lead{max-width:36em;margin:18px 0 26px;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--ln);border-radius:99px;background:var(--cd);color:var(--tx);font:500 14px Geist,system-ui,sans-serif;cursor:pointer;transition:.25s}
+.btn:hover{border-color:var(--ac);transform:translateY(-2px)}
+.pri{background:var(--ac);border-color:var(--ac);color:#04102a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;width:100%}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:24px;position:relative;transition:border-color .3s,transform .2s}
+.card:hover{border-color:var(--ac);background-image:radial-gradient(300px at var(--x) var(--y),#4f8dff22,transparent)}
+.pr{position:sticky;top:80px;margin-bottom:45vh;padding:clamp(24px,4vw,48px);background:#0b1220f5;min-height:400px}
+.pr:last-of-type{margin-bottom:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tags i{font:normal 12px "Geist Mono",monospace;border:1px solid var(--ln);border-radius:6px;padding:4px 9px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 22px;font-size:13px}
+.flow span{border:1px solid #4f8dff66;border-radius:10px;padding:10px 14px}
+.flow span+span::before{content:"→ ";color:var(--ac)}
+.rv{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.ph{width:92px;height:92px;border-radius:50%;border:1px solid var(--ac);display:grid;place-items:center;font-size:24px;margin-bottom:22px;overflow:hidden;position:relative}
+.ph img{position:absolute;width:100%;height:100%;object-fit:cover}
+input,textarea{width:100%;background:#060a14;border:1px solid var(--ln);border-radius:10px;padding:13px;color:var(--tx);font:inherit;margin-bottom:10px}
+@media(max-width:760px){nav a:not(.btn){display:none}.pr{position:relative;top:0;margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+#film{height:520vh;max-width:none;padding:0}
+#st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;perspective:1500px}
+#lap{--w:min(720px,86vw,100vh);width:var(--w);height:calc(var(--w)*.62);position:relative;transform-style:preserve-3d;will-change:transform}
+#lid,#base,.face{position:absolute;inset:0}
+#lid{transform-origin:bottom;transform-style:preserve-3d}
+.face{backface-visibility:hidden;border-radius:16px;border:1px solid #ffffff2e;background:#05080f;overflow:hidden;padding:calc(var(--w)*.04)}
+.back{transform:rotateY(180deg) translateZ(2px);background:linear-gradient(135deg,#2a3346,#0d1322);display:grid;place-items:center;font-size:30px;color:#cfe0ff}
+#base{top:100%;bottom:auto;height:100%;transform-origin:top;transform:rotateX(90deg);border-radius:0 0 22px 22px;background:linear-gradient(#111827,#2b3448);box-shadow:0 0 90px #4f8dff44}
+#base::before{content:"";position:absolute;inset:9% 9% 42%;background:repeating-linear-gradient(90deg,#05080f 0 5.4%,transparent 0 6.66%);border-radius:6px}
+#base::after{content:"";position:absolute;inset:66% 33% 9%;border:1px solid #ffffff30;border-radius:8px}
+#code{font:calc(var(--w)*.023)/1.8 "Geist Mono",monospace;color:#b9d2ff;white-space:pre-wrap}
+#app{position:absolute;inset:0;padding:6%;background:#0a1120;display:grid;grid-template-columns:repeat(3,1fr);gap:3%;align-content:center;font-size:calc(var(--w)*.022)}
+#app b{grid-column:1/-1;font-size:1.8em}
+#app button{border:1px solid #4f8dff55;border-radius:10px;padding:14% 8%;background:#4f8dff14;color:var(--tx);font:inherit;cursor:pointer}
+#app button:hover,#app button:focus-visible{background:#4f8dff44;border-color:var(--ac)}
+#base,#cap{pointer-events:none}
+#dlg{margin:auto;width:min(680px,calc(100vw - 28px));max-height:86vh;overflow:auto;padding:32px;border:1px solid var(--ac);border-radius:18px;background:#0b1220;color:var(--tx)}
+#dlg[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+#dlg::backdrop{background:#02040bcc}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(30px)}}
+#x{float:right;margin-left:12px}
+#cap{position:absolute;bottom:6vh;left:24px;right:24px;text-align:center;font-size:clamp(22px,3.4vw,38px);font-weight:500;letter-spacing:-.02em;text-shadow:0 2px 20px #000}
+#boot i{display:block}
+#boot{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;font:14px/2 "Geist Mono",monospace;color:var(--ac);animation:boot .6s 1.7s forwards;pointer-events:none}
+#boot i{font-style:normal;opacity:0;animation:on .1s forwards}
+@keyframes on{to{opacity:1}}
+@keyframes boot{to{clip-path:inset(50% 0);visibility:hidden}}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:1px solid var(--ac);border-radius:50%;pointer-events:none;z-index:9;box-shadow:0 0 24px #4f8dff88;opacity:0;transition:width .2s,height .2s,margin .2s}
+#cur.big{width:64px;height:64px;margin:-32px;background:#4f8dff1f}
+.mq{padding:18px 20px;text-align:center;font-size:clamp(28px,5.6vw,76px);font-weight:600;letter-spacing:-.03em;line-height:1.2;text-shadow:0 2px 24px #000}
+.mq+.mq{color:#7fabff}
+#orb{height:300vh;max-width:none;padding:0}
+#ov{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#ov b{position:absolute;left:50%;top:50%;font-size:clamp(16px,2.4vw,30px);font-weight:500;white-space:nowrap}
+#ov h2{position:absolute;inset:auto 24px 7vh;text-align:center}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#9cc2ff;pointer-events:none;z-index:9}
+h1{background:linear-gradient(100deg,#fff 35%,#4f8dff 50%,#fff 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+@media(prefers-reduced-motion:reduce){#boot,#cur{display:none}h1{animation:none}}
+/* v2 look */
+:root{--a2:#a46bff;--a3:#33e1d0}
+h2{background:linear-gradient(90deg,#fff,#7fabff,var(--a2),var(--a3),#fff) 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
+@property --g{syntax:"<angle>";inherits:false;initial-value:0deg}
+.card:not(form)::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--g),transparent 60%,var(--ac),var(--a2),var(--a3),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite;pointer-events:none}
+@keyframes spin{to{--g:360deg}}
+.rv{transform:perspective(900px) translateY(70px) rotateX(-35deg) scale(.92);transition:opacity .7s,transform .9s cubic-bezier(.2,1.3,.3,1)}
+.tags i{transition:.25s}.tags i:hover{border-color:var(--a3);color:var(--a3)}
+.aur{position:fixed;width:55vmax;height:55vmax;border-radius:50%;z-index:-2;pointer-events:none;background:radial-gradient(closest-side,#4f8dff2e,transparent);left:-15vmax;top:-10vmax;animation:drift 18s ease-in-out infinite alternate}
+.aur+.aur{background:radial-gradient(closest-side,#a46bff29,transparent);left:auto;right:-15vmax;top:40vh;animation-delay:-9s}
+@keyframes drift{to{transform:translate(18vw,22vh) scale(1.25)}}
+body{background:transparent}html{background:var(--bg)}
+#work.pin{max-width:none;padding:0;height:420vh}
+.pin #hz{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:50px}
+.pin #hz>.k,.pin #hz>h2{margin-left:8vw}
+.pin #pj{display:flex;gap:36px;width:max-content;padding:0 8vw;will-change:transform}
+.pin .pr{position:relative;top:0;margin:0;width:min(620px,70vw);height:min(500px,66vh);min-height:0;overflow:auto}
+@media(prefers-reduced-motion:reduce){h2,.card::after,.aur{animation:none}}
+h1{animation:shine 6s linear infinite,up 1s 1.8s both}
+@keyframes up{from{opacity:0;translate:0 50px;filter:blur(12px)}}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+@media(max-width:760px){#app{font-size:11px;padding:3%}#app b{font-size:14px}#app button{padding:16% 3%}}
+</style>
+</head>
+<body>
+<div class="aur"></div><div class="aur"></div><canvas id="c" aria-hidden="true"></canvas>
+<div id="bar"></div><dialog id="dlg" aria-label="Project details"><button type="button" class="btn" id="x">Close ✕</button><div id="db"></div></dialog><div id="cur"></div>
+<div id="boot" aria-hidden="true"><i>&gt; booting kush.dev</i><i style="animation-delay:.4s">&gt; loading projects ...</i><i style="animation-delay:.8s">&gt; compiling ideas ...</i><i style="animation-delay:1.2s">&gt; ready ✓</i></div>
+<nav><b>Kush Bhatt</b><a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+
+<main>
+<section class="scene" data-s="0">
+<div class="ph">KB<img src="photo.jpg" alt="Kush Bhatt" onerror="this.remove()"></div>
+<div class="k">Computer Engineering Student · AI Specialization</div>
+<h1 data-fx>Hi, I’m Kush Bhatt. I Build Software That Solves Real Problems.</h1>
+<p class="lead">Computer Engineering student at Ganpat University, specializing in Artificial Intelligence, with practical experience in software development, backend systems, web applications, and machine learning.</p>
+<div class="row"><a class="btn pri" href="#work">Explore My Work</a><a class="btn" href="https://github.com/Bhattkush">GitHub</a><a class="btn" href="https://www.linkedin.com/in/kush-bhatt-63765b2a6/">LinkedIn</a></div>
+<p style="margin-top:22px;font-size:14px">Gujarat, India · 6th Semester · Open to internships</p>
+</section>
+
+<section id="film" aria-label="From idea to working software"><div id="st">
+<div id="lap"><div id="base"></div><div id="lid"><div class="face"><div id="code"></div><div id="app"><b>Projects</b><button type="button">PrintSetu ↗</button><button type="button">HealthQ ↗</button><button type="button">Eye Cancer Detection ↗</button><button type="button">Smart Gym Automation ↗</button><button type="button">ByteFarm ↗</button></div></div><div class="face back">KB</div></div></div>
+<div id="cap"></div></div></section>
+
+<section class="scene" data-s="1">
+<div class="k">Engineering profile</div><h2 data-fx>What I Bring to Engineering Teams</h2>
+<div class="grid">
+<div class="card rv"><h3>Software Development</h3><p>Structured, maintainable applications using modern programming technologies.</p></div>
+<div class="card rv"><h3>Backend Engineering</h3><p>REST APIs, authentication, databases and server-side development, as in HealthQ.</p></div>
+<div class="card rv"><h3>AI &amp; Machine Learning</h3><p>Building intelligent applications such as Eye Cancer Detection.</p></div>
+<div class="card rv"><h3>Product Development</h3><p>Taking ideas to working products across frontend, backend and data, as in PrintSetu.</p></div>
+</div></section>
+
+<div><div class="mq rv">BUILD · SHIP · LEARN</div><div class="mq rv">FULL STACK · BACKEND · AI/ML</div></div>
+<section id="orb" aria-label="Tech universe"><div id="ov"><h2>My Tech Universe</h2></div></section>
+
+<section class="scene" data-s="2" id="skills">
+<div class="k">Technical expertise</div><h2 data-fx>The Stack I Work With</h2>
+<div class="grid" id="sk"></div></section>
+
+<section data-s="3" id="work"><div id="hz">
+<div class="k">Engineering projects</div><h2 data-fx>Selected Work</h2>
+<div id="pj"></div></div></section>
+
+<section class="scene" data-s="4" id="journey">
+<div class="k">Journey</div><h2 data-fx>Practical Development Experience</h2>
+<div class="grid">
+<div class="card rv"><div class="k">Training · 45 days</div><h3>Nmediasoft</h3><p>Software development training / internship with .NET MVC and SQL.</p></div>
+<div class="card rv"><div class="k">Training · 15 days</div><h3>4ITSolution</h3><p>Web development training / internship with HTML, CSS, JavaScript and PHP.</p></div>
+</div>
+<h3 style="margin:36px 0 14px">Education</h3>
+<div class="grid">
+<div class="card rv"><h3>B.Tech, Computer Engineering (AI)</h3><p>Ganpat University · 6th Semester, ongoing</p></div>
+<div class="card rv"><h3>Diploma, Information Technology</h3><p>Government Polytechnic, Himmatnagar (GTU) · CGPA 7.32</p></div>
+<div class="card rv"><h3>Class 10</h3><p>St. Xavier’s School, Himmatnagar (GSEB) · 76%</p></div>
+</div>
+<h3 style="margin:36px 0 14px">Certifications</h3>
+<div class="tags"><i>NPTEL · Cloud Computing · 2025</i><i>IIT Bombay · Python · 2024</i><i>Deloitte Australia · Data Analytics Virtual Experience · 2025</i></div></section>
+
+<section class="scene" data-s="5">
+<div class="k">Process</div><h2 data-fx>How I Approach Software Development</h2>
+<div class="flow rv"><span>Understand</span><span>Design</span><span>Build modules</span><span>Integrate APIs</span><span>Database</span><span>Test</span><span>Debug &amp; optimise</span><span>Learn</span></div>
+<h3 style="margin-top:40px">On GitHub</h3><div class="grid" id="gh"><p><a href="https://github.com/Bhattkush">View repositories at github.com/Bhattkush →</a></p></div></section>
+
+<section class="scene" data-s="6" id="contact">
+<div class="k">Open to opportunities</div><h2 data-fx>Let’s Connect and Build Something Meaningful.</h2>
+<p class="lead">I’m interested in contributing to real software products, collaborating with experienced engineering teams, and growing as a developer. Remote, hybrid or on-site.</p>
+<div class="tags"><i>Software Engineer Intern</i><i>Full-Stack Intern</i><i>Python Intern</i><i>Backend Intern</i><i>AI/ML Intern</i><i>Junior Developer</i></div>
+<form class="card" id="f" style="width:100%;max-width:520px">
+<input name="name" placeholder="Full name" aria-label="Full name" required>
+<input name="email" type="email" placeholder="Email" aria-label="Email" required>
+<input name="subject" placeholder="Subject" aria-label="Subject" required>
+<textarea name="message" rows="4" placeholder="Message" aria-label="Message" required minlength="10"></textarea>
+<button class="btn pri">Open in email app</button></form>
+<p style="margin-top:18px"><a href="mailto:kushbhatt295@gmail.com">kushbhatt295@gmail.com</a></p></section>
+</main>
+
+<script>
+const $=q=>document.querySelector(q),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tags=a=>'<div class="tags">'+a.split(',').map(t=>'<i>'+t+'</i>').join('')+'</div>';
+$('#sk').innerHTML=[['Languages','Python,Java,C,C++,JavaScript'],['Frontend','HTML,CSS,JavaScript,React,React Native'],['Backend','Python,FastAPI,.NET MVC,PHP,REST APIs'],['Databases','PostgreSQL,MySQL,SQL Server,Neon'],['AI & Data','Machine Learning,NumPy,Pandas,Matplotlib,Seaborn,Scikit-learn'],['Tools','Git,GitHub,VS Code,Postman']].map(([h,t])=>`<div class="card rv"><h3>${h}</h3>${tags(t)}</div>`).join('');
+$('#pj').innerHTML=[
+['PrintSetu','Full-Stack Application','A digital printing platform that simplifies document submission, online payment and printing.','Upload document,Pay online,Print job','Frontend + backend,Payment gateway,Database,Cloud deployment'],
+['HealthQ','Full-Stack Development','A doctor appointment system for finding doctors, booking and managing appointments.','Find doctor,Book slot,Manage visit','React Native,FastAPI,PostgreSQL,Authentication,REST API'],
+['Eye Cancer Detection','AI / Machine Learning','Image analysis to identify potential eye cancer indicators. A project, not a medical diagnostic tool.','Eye image,Processing,ML model,Prediction','Image processing,Machine learning,Model development'],
+['Smart Gym Automation','Full-Stack · Automation','Form & Force: single-owner gym management for members, payments, attendance and reports, with scheduled reminders that check consent, avoid duplicates and retry temporary failures.','Member record,Daily scheduler,Consent + validity check,WhatsApp / SMS / Email,Delivery status','React,TypeScript,FastAPI,SQLAlchemy,PostgreSQL,APScheduler,WhatsApp Cloud API,MSG91,SMTP,Docker','https://github.com/Bhattkush/smart-gym-automation'],
+['ByteFarm','Software Product','A digital agriculture platform with farmer-focused services and a marketplace.','Farmer,Digital services,Marketplace','Product architecture,Frontend,Backend,Database']
+].map((p,i)=>`<article class="card pr"><div class="k">Project 0${i+1} · ${p[1]}</div><h2>${p[0]}</h2><p class="lead">${p[2]}</p>${p[3]?'<div class="k">How it flows</div><div class="flow">'+p[3].split(',').map(s=>'<span>'+s+'</span>').join('')+'</div>'+tags(p[4]):''}<a class="btn" href="${p[5]||'https://github.com/Bhattkush?tab=repositories&q='+encodeURIComponent(p[0].split(' ')[0])}">Find the code on GitHub →</a></article>`).join('');
+
+fetch('https://api.github.com/users/Bhattkush/repos?sort=updated&per_page=6').then(r=>r.ok?r.json():Promise.reject()).then(l=>{
+ if(!l.length)return;const g=$('#gh');g.textContent='';
+ l.forEach(r=>{const a=document.createElement('a'),h=document.createElement('h3'),p=document.createElement('p');a.className='card';a.href=r.html_url;h.textContent=r.name;p.textContent=[r.language,r.description].filter(Boolean).join(' · ');a.append(h,p);g.append(a)})
+}).catch(()=>{});
+
+$('#f').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));location.href=`mailto:kushbhatt295@gmail.com?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.message+'\n\n'+d.name+' · '+d.email)}`};
+document.querySelectorAll('.card').forEach(c=>c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;el.classList.toggle('in',e.isIntersecting);if(!e.isIntersecting||el.done)return;el.done=1;
+}),{threshold:.15});
+document.querySelectorAll('.rv,[data-fx]').forEach((e,i)=>{e.style.transitionDelay=(i%4)*.08+'s';setTimeout(()=>io.observe(e),still?0:1900)});
+
+// Light strands: each shape maps (strand a, position u, time t) to a 3D point
+const cv=$('#c'),x=cv.getContext('2d'),T=Math.PI*2,sin=Math.sin,cos=Math.cos;
+let W,H,N,D,q=1,tops=[],max=1;
+function measure(){tops=sec.map(el=>el.getBoundingClientRect().top+scrollY);max=Math.max(1,document.documentElement.scrollHeight-H)}
+function size(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio,1.25)*q;cv.width=W*D;cv.height=H*D;N=Math.round((W<760?110:220)*q)}
+const memo=new Map(),rnd=i=>{let r=memo.get(i);if(r===undefined){const v=sin(i*91.7)*43758.5;memo.set(i,r=v-Math.floor(v))}return r};
+const S=[
+ (a,u,t)=>[1.9-u*2.9,(a-.5)*2.4*u*u+.12*sin(u*5+a*20-t),(rnd(a*99)-.5)*u],                 // fan
+ (a,u,t)=>{const q=u*9+(a<.5?0:Math.PI)+t*.4,r=.45+.12*rnd(a*71);return[cos(q)*r+.75,(u-.5)*2.6,sin(q)*r]}, // helix
+ (a,u,t)=>{const v=Math.acos(2*a-1),q=u*T+a*40+t*.15;return[sin(v)*cos(q),cos(v),sin(v)*sin(q)]}, // globe
+ (a,u,t)=>{const q=a*T+u*1.5+t*.1,r=.35+u*u*2.2;return[cos(q)*r,sin(q)*r,1.2-u*2.4]},       // tunnel
+ (a,u,t)=>[(u-.5)*3.6,(a-.5)*1.4+.25*sin(u*7+a*9-t),.4*cos(u*6+a*13-t)],                    // waves
+ (a,u,t)=>{const q=u*T+t*.2,b=a*T,r=.65+.28*cos(3*q)+.07*cos(b);return[cos(2*q)*r,sin(2*q)*r,.4*sin(3*q)+.07*sin(b)]}, // knot
+ (a,u,t)=>{const q=a*T+t*.08,r=.28+u*(.8+.2*rnd(a*53));return[cos(q)*r,sin(q)*r,-u*.4]}     // iris
+];
+const sec=[...document.querySelectorAll('[data-s]')];
+let cur=0,vel=0,mx=0,my=0,sx=0,sy=0,last=performance.now(),slow=0;
+addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive:true});
+addEventListener('resize',()=>{size();measure()});
+new ResizeObserver(()=>measure()).observe(document.body);
+size();measure();
+function goal(){let g=0;for(let i=1;i<tops.length;i++)g+=Math.min(1,Math.max(0,(scrollY+H-tops[i])/(H*.8)));return g}
+function draw(ms){
+ requestAnimationFrame(draw);
+ const raw=ms-last,dt=Math.min(.05,Math.max(0,raw/1000)),t=still?0:ms/1000;last=ms;
+ // critically damped spring: starts gently, carries momentum, settles without bounce
+ const g=goal();
+ if(still){cur=g;vel=0}else{const w=7,d=cur-g,c=(vel+w*d)*dt,decay=Math.exp(-w*dt);vel=(vel-w*c)*decay;cur=g+(d+c)*decay}
+ // lower the detail once if the device keeps missing frames
+ if(raw>28&&raw<200)slow++;else if(slow>0)slow--;
+ if(slow>40&&q>.6){q-=.2;slow=0;size()}
+ const p=Math.min(S.length-1,Math.max(0,cur)),i=Math.min(S.length-2,Math.floor(p)),f=p-i;
+ const ease=1-Math.exp(-dt*5);sx+=(mx-sx)*ease;sy+=(my-sy)*ease;
+ x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+ const rush=still?0:Math.max(-1.5,Math.min(1.5,vel));
+ const ry=.35*sin(t*.2)+sx*.5+rush*.25,rx=sy*.3-rush*.08,k=Math.min(W,H*1.3)*.42,grow=still?1:1-Math.pow(1-Math.min(1,t/2.2),3);
+ const dim=(W<760?.6:1)*(p>2&&p<5?.65:1);
+ const cy=cos(ry),syy=sin(ry),cx=cos(rx),sxx=sin(rx);
+ const paths=Array.from({length:10},()=>new Path2D()),beads=new Path2D();
+ for(let n=0;n<N;n++){
+  const a=(n+.5)/N,path=paths[n%10],lag=rnd(n+3)*.3;
+  // each strand changes shape slightly after its neighbour
+  const m=Math.min(1,Math.max(0,f*1.3-lag)),e=m*m*m*(m*(m*6-15)+10);
+  const bead=n%3?-1:Math.floor((t*.15+rnd(n+7))%1*22);
+  for(let j=0;j<=22;j++){
+   const u=j/22*grow,A=S[i](a,u,t),B=S[i+1](a,u,t);
+   const X=A[0]+(B[0]-A[0])*e,Y=A[1]+(B[1]-A[1])*e,Z=A[2]+(B[2]-A[2])*e;
+   const x1=X*cy+Z*syy,z1=Z*cy-X*syy,y1=Y*cx-z1*sxx,z2=z1*cx+Y*sxx;
+   const sc=3.2/(3.2+z2),px=W/2+x1*k*sc,py=H/2+y1*k*sc;
+   j?path.lineTo(px,py):path.moveTo(px,py);
+   if(j===bead){const r=1.3*sc;beads.moveTo(px+r,py);beads.arc(px,py,r,0,T)}
+  }
+ }
+ paths.forEach((path,h)=>{const hue=205+h*4;
+  x.strokeStyle=`hsla(${hue},95%,62%,${.07*dim})`;x.lineWidth=5;x.stroke(path);
+  x.strokeStyle=`hsla(${hue},95%,70%,${.34*dim})`;x.lineWidth=.9;x.stroke(path)});
+ x.fillStyle=`rgba(210,232,255,${.85*dim})`;x.fill(beads);
+ $('#bar').style.transform=`scaleX(${Math.min(1,scrollY/max)})`;
+}
+requestAnimationFrame(draw);
+
+// Pinned film: scroll is the play button
+const src=`class Developer:
+    name = "Kush Bhatt"
+    study = "B.Tech CE (AI)"
+    stack = ["Python", "FastAPI", "React"]
+
+    def build(self, problem):
+        plan = self.understand(problem)
+        return self.ship(plan)`;
+const clamp=v=>Math.min(1,Math.max(0,v)),step=(p,a,b)=>{const v=clamp((p-a)/(b-a));return v*v*(3-2*v)};
+let fp=0,fl=performance.now(),shown=-1;
+function film(ms){
+ requestAnimationFrame(film);
+ const dt=Math.min(.05,Math.max(0,(ms-fl)/1000));fl=ms;
+ const r=$('#film').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ const goal=clamp(-r.top/(r.height-innerHeight));
+ fp=still?goal:fp+(goal-fp)*(1-Math.exp(-dt*8));
+ const open=step(fp,.02,.28),zoom=step(fp,.84,.98),run=step(fp,.54,.64);
+ $('#lid').style.transform=`rotateX(${-90*(1-open)}deg)`;
+ $('#lap').style.transform=`translateY(${-90*(1-zoom)+zoom*40}px) rotateX(${-26+24*open}deg) rotateY(${-28*(1-step(fp,0,.45))}deg) scale(${.72+.18*open+1.2*zoom})`;
+ $('#lap').style.opacity=1-step(fp,.93,1);
+ const n=Math.round(src.length*step(fp,.24,.54));
+ if(n!==shown){shown=n;$('#code').textContent=src.slice(0,n)+'▌'}
+ $('#app').style.opacity=run;$('#app').style.visibility=run>0?'visible':'hidden';
+ const c=$('#cap');c.textContent=fp<.26?'It starts with a problem.':fp<.56?'Then I write the solution.':fp<.86?'Click a project to see details.':'Step inside the work.';
+ c.style.opacity=1-step(fp,.93,1);
+}
+requestAnimationFrame(film);
+
+// Extra effects
+const words='Python,React,FastAPI,JavaScript,PostgreSQL,Java,C++,React Native,MySQL,PHP,.NET MVC,NumPy,Pandas,Scikit-learn,Git,REST APIs,Neon,HTML,CSS,C'.split(',');
+const orbs=words.map((w,i)=>{const b=document.createElement('b'),y=1-2*(i+.5)/words.length,r=Math.sqrt(1-y*y),q=i*2.4;b.textContent=w;$('#ov').append(b);return{b,x:cos(q)*r,y,z:sin(q)*r}});
+const mq=[...document.querySelectorAll('[data-m]')].map(el=>({el,d:+el.dataset.m,o:0}));
+let py=scrollY,v=0,cxp=-99,cyp=-99,tx=-99,ty=-99,pl=performance.now();
+function fx(ms){
+ requestAnimationFrame(fx);
+ const dt=Math.min(.05,Math.max(0,(ms-pl)/1000));pl=ms;
+ v+=((scrollY-py)-v)*.1;py=scrollY;
+ cxp+=(tx-cxp)*.2;cyp+=(ty-cyp)*.2;$('#cur').style.transform=`translate(${cxp}px,${cyp}px)`;
+ if(still)v=0;
+ mq.forEach(m=>{if(!still){const half=m.el.offsetWidth/3;m.o=(m.o+dt*60+Math.abs(v)*.6)%half;m.el.style.transform=`translateX(${m.d>0?-m.o:m.o-half}px) skewX(${Math.max(-14,Math.min(14,-v*.3))*m.d}deg)`}});
+ const r=$('#orb').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ const p=clamp(-r.top/(r.height-innerHeight)),a=p*7+(still?0:ms/5000),R=Math.min(innerWidth*.34,innerHeight*.32)*(.3+.7*step(p,0,.25)+2*step(p,.8,1));
+ orbs.forEach(o=>{const X=o.x*cos(a)+o.z*sin(a),Z=o.z*cos(a)-o.x*sin(a),sc=(Z+2)/2.4;
+  o.b.style.transform=`translate(-50%,-50%) translate(${X*R}px,${o.y*R}px) scale(${sc})`;o.b.style.opacity=clamp(.2+(Z+1)*.45)*(1-step(p,.86,1))});
+ $('#ov h2').style.opacity=1-step(p,.8,.95);
+}
+requestAnimationFrame(fx);
+
+// Horizontal project gallery (large screens only)
+const work=$('#work'),track=$('#pj'),big=matchMedia('(min-width:900px) and (min-height:620px)');
+const pin=()=>{work.classList.toggle('pin',big.matches&&!still);track.style.transform=''};big.addEventListener('change',pin);pin();
+let hp=0;
+(function gallery(){requestAnimationFrame(gallery);
+ if(!work.classList.contains('pin'))return;
+ const r=work.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ hp+=(clamp(-r.top/(r.height-innerHeight))-hp)*.12;
+ const x0=hp*Math.max(0,track.scrollWidth-innerWidth);track.style.transform=`translateX(${-x0}px)`;
+ [...track.children].forEach(c=>{const d=Math.max(-1,Math.min(1,(c.offsetLeft+c.offsetWidth/2-x0-innerWidth/2)/innerWidth));
+  c.style.transform=`perspective(1200px) rotateY(${-d*28}deg) scale(${1-Math.abs(d)*.14})`})})();
+
+// Project details from the laptop screen
+const tiles=[...document.querySelectorAll('#app button')],dlg=$('#dlg');
+tiles.forEach((b,i)=>b.onclick=()=>{$('#db').innerHTML=document.querySelectorAll('.pr')[i].innerHTML;dlg.showModal();dlg.scrollTop=0});
+$('#x').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}};
+if(matchMedia('(pointer:fine)').matches&&!still){
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;$('#cur').style.opacity=1;$('#cur').classList.toggle('big',!!e.target.closest('a,button'))});
+ document.addEventListener('pointermove',e=>{const c=e.target.closest('.card:not(form)');if(!c)return;const r=c.getBoundingClientRect(),X=(e.clientX-r.left)/r.width-.5,Y=(e.clientY-r.top)/r.height-.5;
+  c.style.rotate=`${-Y} ${X} 0 ${Math.hypot(X,Y)*(c.classList.contains('pr')?5:12)}deg`;c.onpointerleave=()=>c.style.rotate=''});
+ document.querySelectorAll('.btn').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`};b.onpointerleave=()=>b.style.translate=''});
+}
+if(!still)addEventListener('click',e=>{for(let i=0;i<14;i++){const d=document.createElement('div'),a=i/14*6.28;d.className='spark';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.append(d);
+ d.animate([{transform:'none',opacity:1},{transform:`translate(${cos(a)*80}px,${sin(a)*80}px) scale(0)`,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>d.remove()}});
+
+// Outside links open in a new tab; section jumps and email stay here
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&/^https?:/.test(a.getAttribute('href'))){a.target='_blank';a.rel='noopener noreferrer'}},true);
+</script>
+</body>
+</html>
